@@ -1,10 +1,21 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule, ObserveInstrument } from './app.module.js';
+import { ValidationPipe } from '@nestjs/common';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
     instrument: ObserveInstrument,
   });
+
+
+  app.useGlobalPipes(new ValidationPipe({
+    whitelist : true, // DTO mn undefine properties nhi hain unko remove
+    forbidNonWhitelisted : true // Error when unknown field enter
+
+
+  }))
   await app.listen(process.env.PORT ?? 3000);
+
+  
 }
 await bootstrap();
