@@ -14,6 +14,8 @@ import { MynameController } from './myname/myname.controller.js';
 import { UserRolesController } from './user-roles/user-roles.controller.js';
 import { ExceptionController } from './exception/exception.controller.js';
 import { LoggerMiddleware } from './middleware/logger/logger.middleware.js';
+import { DatabaseService } from './database/database.service.js';
+import { DatabaseController } from './database/database.controller.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -32,8 +34,8 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     StudentModule,
     CustomerModule,
   ],
-  controllers: [AppController, UserController, ProductController, MynameController, UserRolesController, ExceptionController],
-  providers: [AppService, ProductService],
+  controllers: [AppController, UserController, ProductController, MynameController, UserRolesController, ExceptionController, DatabaseController],
+  providers: [AppService, ProductService, DatabaseService],
 })
 export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
