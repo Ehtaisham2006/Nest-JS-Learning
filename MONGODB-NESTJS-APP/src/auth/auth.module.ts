@@ -5,6 +5,7 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { User, UserSchema } from './user.schema.js';
 import { JwtModule } from '@nestjs/jwt';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { JwtStratgy } from './jwt.strategy.js';
 
 @Module({
   imports : [
@@ -19,6 +20,6 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
      })
   ],
   controllers: [AuthController],
-  providers: [AuthService]
+  providers: [AuthService , JwtStratgy]
 })
 export class AuthModule {}
